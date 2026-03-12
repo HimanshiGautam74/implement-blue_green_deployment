@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: graphite-blue
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: webapp
+      version: blue
+  template:
+    metadata:
+      labels:
+        app: webapp
+        version: blue
+    spec:
+      containers:
+      - name: graphite-container
+        image: himanshi88152/graphiteimg:lates
+        ports:
+        - containerPort: 80
